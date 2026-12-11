@@ -1,2 +1,9 @@
-# weekly88_homelab2027
-My Homelab 2027 
+# My HomeLab 2027 
+
+[TODO] 
+- update pve
+- name pve 
+- update k3s
+
+
+
