@@ -54,6 +54,12 @@ cd homelable && docker compose up -d
       0.0.0.0:3000:80 
 ```
 
+- kubernetes
+  - k3s
+```
+root@srv21$ curl -fsSL https://get.k3s.io | sh -
+```
+
 [TODO] 
 - PROXMOX name pve 
 
