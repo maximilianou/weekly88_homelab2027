@@ -38,6 +38,22 @@ apt -y update && apt -y upgrade && apt -y autoremove
 netbird up --management-url https://nb.simpledoers.work --allow-server-ssh --no-browser --log-level debug --setup-key $VPN_SETUP_KEY 
 ```
 
+
+- Homelable srv21 ( dev01@srv21.netbird.selfhosted )
+  - https://homelable.nb.simpledoers.work/
+  - VPN Netbird Reverse Proxy
+  - https://homelable.net/
+```sh
+curl -fsSL https://raw.githubusercontent.com/Pouzor/homelable/main/install.sh | bash
+cd homelable && docker compose up -d 
+```
+  - docker 
+  - docker-compose.yml
+```yml
+    ports:
+      0.0.0.0:3000:80 
+```
+
 [TODO] 
 - PROXMOX name pve 
 
