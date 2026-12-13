@@ -57,7 +57,11 @@ cd homelable && docker compose up -d
 - kubernetes
   - k3s
 ```
-root@srv21$ curl -fsSL https://get.k3s.io | sh -
+curl -fsSL https://get.k3s.io | sh -
+```
+
+```
+root@srv21:~# curl -fsSL https://get.k3s.io | K3S_KUBECONFIG_MODE="644"  sh -
 ```
 
 [TODO] 
