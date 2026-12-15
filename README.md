@@ -5,9 +5,10 @@
 [TODO] 
 - github     - github.com/maximilianou/weekly88_homelab2027
 - Herdr.dev  - TUI
-- Terraform
 - Proxmox  
   - vm template
+  - Proxmox API TOKEN 
+- Terraform
 - Ansible 
 - Kubernetes - k3s
 - n8n 
@@ -19,6 +20,54 @@
 
 ---
 [DONE]
+
+
+---
+
+
+---
+- Proxmox e Terraform
+  - Reference: https://patrickpriestley.com/blog/automate-proxmox-with-terraform/
+  - Proxmox API KEY
+    - API User
+      - proxmox dashboard - pve.nb.simpledoers.work
+        - Datacenter -> Premissions -> User
+          usr: terraform-api
+          reaml: pam ( Proxmos VE Authentication server )
+          full user: terraform-api
+          password: blank
+          Groups: automation
+    - API TOKEN 
+      - proxmox dashboard - pve.nb.simpledoers.work
+Token ID: terraform-api@pve!terraform
+Secret: *** 
+    - Grant permissions to API TOKEN
+      - Datacenter -> Permissions -> Add -> API Token Permissions
+        path: /
+        usr: terraform-api@pve!terraform 
+        role: Administrator
+        Propagate: Check OK
+      - Datacenter -> Permissions -> Add -> API User Permissions
+        path: /
+        usr: terraform-api@pve
+        role: Administrator
+        Propagate: Check OK
+     - Verify permissions
+
+
+[TODO] Verify the proxmox token
+
+```sh
+export PROXMOX_API_URL="https://192.168.1.100:8006/api2/json"
+export PROXMOX_TOKEN_ID="terraform-api@pve!terraform"
+export PROXMOX_SECRET="12345678-abcd-1234-abcd-123456789abc"
+
+# Test API access
+curl -k -H "Authorization: PVEAPIToken=${PROXMOX_TOKEN_ID}=${PROXMOX_SECRET}" "${PROXMOX_API_URL}/version"
+
+```
+
+
 
 ---
 - Proxmox
@@ -50,7 +99,10 @@ shutdown -h now
 
     - vm Create template over Proxmox Web UI
       - pve.nb.simpeldoers.work
-[TODO]
+
+
+[TODO] Configure the vm new instance
+
       - configure machine id
 ```
 # Regenerate SSH host keys
@@ -84,6 +136,11 @@ network:
           - 8.8.4.4
 
 ```
+
+
+
+
+
 
 ---
 
