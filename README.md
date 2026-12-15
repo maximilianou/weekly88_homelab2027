@@ -1,6 +1,91 @@
 # My HomeLab 2027 
 
+
+
+[TODO] 
+- github     - github.com/maximilianou/weekly88_homelab2027
+- Herdr.dev  - TUI
+- Terraform
+- Proxmox  
+  - vm template
+- Ansible 
+- Kubernetes - k3s
+- n8n 
+- Forgejo
+- Backup Recovery
+- Vaul Secret
+- DB - Postgresql -  Recovery Backup
+
+
+---
 [DONE]
+
+---
+- Proxmox
+  - vm template
+    - srv13.netbird.selfhosted
+  - vm template for proxmox 
+    - Reference: https://patrickpriestley.com/blog/how-to-create-proxmox-template/
+    - vm clean for the template
+```sh
+rm -f /etc/ssh/ssh_host_*
+truncate -s 0 /etc/machine-id
+history -c
+cat /dev/null > ~/.bash_history
+rm -rf /tmp/*
+rm -rf /var/tmp/*
+```
+    - vm update software
+```sh
+apt -y update && apt -y upgrade && apt -y autoremove
+apt install -y qemu-guest-agent cloud-init
+systemctl enable qemu-guest-agent
+systemctl start qemu-guest-agent
+```
+
+    - vm shutdown 
+```sh
+shutdown -h now
+```
+
+    - vm Create template over Proxmox Web UI
+      - pve.nb.simpeldoers.work
+[TODO]
+      - configure machine id
+```
+# Regenerate SSH host keys
+sudo dpkg-reconfigure openssh-server
+
+# Generate new machine ID
+sudo systemd-machine-id-setup
+
+# Verify new machine ID was created
+cat /etc/machine-id
+
+```
+      - configure network settings
+```sh
+/etc/netplan/00-installer-config.yaml
+```
+
+```yaml
+network:
+  version: 2
+  ethernets:
+    ens18:
+      addresses:
+        - 192.168.1.101/24
+      routes:
+        - to: default
+          via: 192.168.1.1
+      nameservers:
+        addresses:
+          - 8.8.8.8
+          - 8.8.4.4
+
+```
+
+---
 
 - server  
  - Fujitsu q920 16gb ram
@@ -9,10 +94,10 @@
    - 192.168.1.100
 
  - LINUX update srv11, srv12, srv13, srv21 ( debian 13 trixie )
-   - srv11 192.168.1.111 (2gb ram)
-   - srv12 192.168.1.111 (2gb ram)
-   - srv13 192.168.1.111 (2gb ram)
-   - srv21 192.168.1.111 (2gb ram)
+   - srv11 192.168.1.111 (4gb ram)
+   - srv12 192.168.1.111 (4gb ram)
+   - srv13 192.168.1.111 (4gb ram)
+   - srv21 192.168.1.111 (4gb ram)
 ```sh
 apt -y update && apt -y upgrade && apt -y autoremove 
 ```
@@ -54,7 +139,7 @@ cd homelable && docker compose up -d
       0.0.0.0:3000:80 
 ```
 
-- kubernetes
+- Kubernetes
   - k3s
 ```
 curl -fsSL https://get.k3s.io | sh -
@@ -64,10 +149,40 @@ curl -fsSL https://get.k3s.io | sh -
 root@srv21:~# curl -fsSL https://get.k3s.io | K3S_KUBECONFIG_MODE="644"  sh -
 ```
 
-[TODO] 
-- PROXMOX name pve 
+- Kubernetes install server, node-1, node-2, node-3
 
-- update k3s
+NODE_TOKEN on the server
+```sh
+cat /var/lib/rancher/k3s/server/node-token
+```
+
+  - Agent - node
+
+```sh
+curl -fsSL https://get.k3s.io | K3S_URL=https://srv21:6443 K3S_TOKEN=$K3S_TOKEN sh -
+root@srv11:~# curl -fsSL https://get.k3s.io | K3S_URL=https://srv21:6443 K3S_TOKEN=$K3S_TOKEN K3S_KUBECONFIG_MODE="644" sh -
+```
+
+- Herdr - 
+  - We can access from this terminal multiplexer so facilitate access over command line
+
+```sh
+curl -fsSL https://herdr.dev/install.sh | sh -
+```
+  - ~/.local/bin if it is not into the PATH add it
+
+.bashrc
+```sh
+export PATH="$PATH:$HOME/.local/bin"
+```
+  - up to restart shell session, locad environment variables in the current shell session
+```sh
+source ~/.bashrc
+```
+
+- Terraform - IaC - to go for the GitOps way of homelab, reprocucible
+
+
 
 
 
